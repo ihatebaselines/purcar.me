@@ -51,8 +51,14 @@ const REACTION_PRESETS: Array<{ label: string; a: string; b: string; keepAll?: b
   { label: "SN2 Alkylation", a: "BrCc1ccccc1", b: "CCNCC" },
   { label: "Sulfonamide", a: "Cc1ccc(S(=O)(=O)Cl)cc1", b: "NCC" },
   { label: "Esterification", a: "CC(=O)Cl", b: "CCO" },
+  { label: "Acetanilide", a: "Nc1ccccc1", b: "CC(=O)Cl" },
+  { label: "Alkene Bromination", a: "C=CC", b: "BrBr" },
+  { label: "Aldol Cond.", a: "O=Cc1ccccc1", b: "CC(=O)C" },
+  { label: "Williamson Ether", a: "Oc1ccccc1", b: "CCBr" },
   { label: "Na + Cl₂", a: "[Na].[Na]", b: "ClCl", keepAll: true },
   { label: "KMnO₄ Decomp", a: "[K+].[O-][Mn](=O)(=O)=O", b: "[K+].[O-][Mn](=O)(=O)=O", keepAll: true },
+  { label: "AgNO₃ + NaCl", a: "[Ag+].[O-][N+](=O)[O-]", b: "[Na+].[Cl-]", keepAll: true },
+  { label: "Neutralization", a: "[Na+].[OH-]", b: "Cl", keepAll: true },
 ];
 
 const REACTANT_A_PRESETS: Array<{ label: string; smiles: string }> = [
@@ -62,9 +68,13 @@ const REACTANT_A_PRESETS: Array<{ label: string; smiles: string }> = [
   { label: "Benzoyl chloride", smiles: "O=C(Cl)c1ccccc1" },
   { label: "Benzyl bromide", smiles: "BrCc1ccccc1" },
   { label: "Tosyl chloride", smiles: "Cc1ccc(S(=O)(=O)Cl)cc1" },
+  { label: "Benzaldehyde", smiles: "O=Cc1ccccc1" },
+  { label: "Phenol", smiles: "Oc1ccccc1" },
   { label: "Propene", smiles: "C=CC" },
+  { label: "Bromoethane", smiles: "CCBr" },
   { label: "Sodium (2 Na)", smiles: "[Na].[Na]" },
   { label: "KMnO₄", smiles: "[K+].[O-][Mn](=O)(=O)=O" },
+  { label: "AgNO₃", smiles: "[Ag+].[O-][N+](=O)[O-]" },
   { label: "NaOH", smiles: "[Na+].[OH-]" },
 ];
 
@@ -75,10 +85,14 @@ const REACTANT_B_PRESETS: Array<{ label: string; smiles: string }> = [
   { label: "Morpholine", smiles: "C1COCCN1" },
   { label: "Diethylamine", smiles: "CCNCC" },
   { label: "Ethylamine", smiles: "NCC" },
+  { label: "Acetone", smiles: "CC(=O)C" },
+  { label: "Acetyl chloride", smiles: "CC(=O)Cl" },
+  { label: "Bromoethane", smiles: "CCBr" },
   { label: "Chlorine (Cl₂)", smiles: "ClCl" },
   { label: "Bromine (Br₂)", smiles: "BrBr" },
+  { label: "NaCl", smiles: "[Na+].[Cl-]" },
   { label: "HCl", smiles: "Cl" },
-  { label: "Acetyl chloride", smiles: "CC(=O)Cl" },
+  { label: "H₂SO₄", smiles: "OS(=O)(=O)O" },
 ];
 
 function parseAtomToken(tok: string) {
