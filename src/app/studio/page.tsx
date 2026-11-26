@@ -734,7 +734,7 @@ export default function StudioPage() {
               />
               <button onClick={() => loadSmiles(k, k === "A" ? smilesA : smilesB)} className="studio-button px-2.5 py-1 rounded text-xs bg-[#15181c] border border-white/15">Load</button>
             </div>
-            <div className="px-2 py-1.5 border-b border-white/10 bg-[#0b0c0e] flex flex-wrap gap-1">
+            <div className="px-2 py-1.5 border-b border-black/10 bg-transparent flex flex-wrap gap-1">
               {(k === "A" ? REACTANT_A_PRESETS : REACTANT_B_PRESETS).map((item) => (
                 <button
                   key={item.label}
