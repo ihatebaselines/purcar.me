@@ -16,8 +16,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         const cache = await caches.open(MODEL_CACHE);
         const existing = await cache.match(MODEL_URL);
         if (existing) return;
-        const res = await fetch(MODEL_URL, { cache: "force-cache" });
-        if (res.ok) await cache.put(MODEL_URL, res);
+        await cache.add(MODEL_URL);
       } catch {
         // Silent background preload; ignore network errors
       }

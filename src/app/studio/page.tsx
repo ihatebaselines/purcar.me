@@ -161,6 +161,7 @@ export default function StudioPage() {
       const ort = await import("onnxruntime-web/wasm");
       ort.env.wasm.wasmPaths = "/onnxruntime/";
       ort.env.wasm.proxy = true;
+      ort.env.wasm.numThreads = 1;
 
       setStatus("Fetching PHC-1 model…");
       let cache: Cache | null = null;
@@ -229,6 +230,8 @@ export default function StudioPage() {
       const session = await ort.InferenceSession.create(modelBytes, {
         executionProviders: ["wasm"],
         graphOptimizationLevel: "basic",
+        enableCpuMemArena: false,
+        enableMemPattern: false,
       });
       sessionRef.current = session;
       setStatus("PHC-1 ready · running privately in this browser.");
@@ -324,14 +327,17 @@ export default function StudioPage() {
       }
 
       setStatus("Predicting locally with PHC-1…");
-      const outputs = await session.run({
+      const inputs = {
         x: new ort.Tensor("int64", atoms, [nodeCount]),
         edge_index: new ort.Tensor("int64", edgeIndex, [2, edgeCount]),
         edge_type: new ort.Tensor("int64", edgeTypeTensor, [edgeCount]),
         atom_feats: new ort.Tensor("float32", atomFeatures, [nodeCount, 4]),
-      });
-      const bondLogits = outputs.bond_logits.data as Float32Array;
-      const chargeLogits = outputs.charge_logits.data as Float32Array;
+      };
+      const outputs = await session.run(inputs);
+      const bondLogits = new Float32Array(outputs.bond_logits.data as Float32Array);
+      const chargeLogits = new Float32Array(outputs.charge_logits.data as Float32Array);
+      Object.values(inputs).forEach((t) => t.dispose());
+      Object.values(outputs).forEach((t) => t.dispose());
       const predictedNodes = combinedNodes.map((node, index) => {
         let bestCharge = 0, bestScore = -Infinity;
         for (let chargeIndex = 0; chargeIndex < 11; chargeIndex++) {
@@ -347,7 +353,7 @@ export default function StudioPage() {
           for (let bondClass = 0; bondClass < 5; bondClass++) {
             const forward = bondLogits[(i * nodeCount + j) * 5 + bondClass];
             const reverse = bondLogits[(j * nodeCount + i) * 5 + bondClass];
-            const score = 0.5 * (forward + reverse) + (bondClass === 0 ? Math.log(10) : 0);
+            const score = 0.5 * (forward + reverse);
             if (score > bestScore) { bestScore = score; bestClass = bondClass; }
           }
           if (bestClass > 0) predictedEdges.push({ u: i, v: j, bond_type: bestClass });
@@ -390,18 +396,41 @@ export default function StudioPage() {
   }
 
   async function loadRandom(kind: "organic" | "inorganic") {
+    const ORGANIC_SAMPLES: Array<{ a: string; b: string; keepAll?: boolean }> = [
+      { a: "CC(=O)Cl", b: "CN" },
+      { a: "CC(=O)Cl", b: "Nc1ccccc1" },
+      { a: "CC(=O)Cl", b: "CCO" },
+      { a: "CCBr", b: "CN" },
+      { a: "c1ccccc1C(=O)Cl", b: "NCC" },
+      { a: "C=CC", b: "BrBr" },
+      { a: "CC(=O)OC(=O)C", b: "Oc1ccccc1" },
+      { a: "c1ccc(N)cc1", b: "O=C(Cl)c1ccccc1" },
+      { a: "CC(C)Br", b: "N1CCOCC1" },
+      { a: "O=Cc1ccccc1", b: "CC(=O)C" },
+    ];
+    const INORGANIC_SAMPLES: Array<{ a: string; b: string; keepAll?: boolean }> = [
+      { a: "[Na+].[OH-]", b: "Cl", keepAll: true },
+      { a: "[K+].[O-][Mn](=O)(=O)=O", b: "[K+].[O-][Mn](=O)(=O)=O", keepAll: true },
+      { a: "[Ag+].[O-][N+](=O)[O-]", b: "[Na+].[Cl-]", keepAll: true },
+      { a: "[Ba+2].[Cl-].[Cl-]", b: "[Na+].[Na+].[O-]S(=O)(=O)[O-]", keepAll: true },
+      { a: "[Cu+2].[O-]S(=O)(=O)[O-]", b: "[Fe]", keepAll: true },
+      { a: "[Ca+2].[O-]C(=O)[O-]", b: "Cl", keepAll: true },
+      { a: "[Zn]", b: "OS(=O)(=O)O", keepAll: true },
+      { a: "[Na+].[Na+].[O-]C(=O)[O-]", b: "[Ca+2].[Cl-].[Cl-]", keepAll: true },
+    ];
+    const pool = kind === "organic" ? ORGANIC_SAMPLES : INORGANIC_SAMPLES;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
     try {
-      const res = await fetch(`/api/random_test?kind=${kind}`);
-      const d = await res.json();
-      if (d.error) { setStatus(d.error); return; }
-      setSmilesA(d.smiles_a || "");
-      setSmilesB(d.smiles_b || "");
-      setKeepAll(!!d.keep_all);
-      setGraphData("A", d.graph_a);
-      setGraphData("B", d.graph_b);
-      await predict();
-    } catch {
-      setStatus("Random dataset examples need the chemistry service. The loaded graphs still work in-browser.");
+      setStatus(`Loading random ${kind} reaction…`);
+      setSmilesA(pick.a);
+      setSmilesB(pick.b);
+      setKeepAll(!!pick.keepAll);
+      const [gA, gB] = await Promise.all([parseSmiles(pick.a), parseSmiles(pick.b)]);
+      setGraphData("A", gA);
+      setGraphData("B", gB);
+      setStatus(`Loaded random ${kind} reaction · click Predict A + B → C.`);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Could not load random reaction.");
     }
   }
 
@@ -540,7 +569,7 @@ export default function StudioPage() {
   return (
     <main className="studio-page max-w-[1560px] mx-auto px-5 py-5 pb-28">
       <div className="studio-heading">
-        <div><span className="studio-kicker">PURCAR HEXOCHEM · PHC / 001</span><h1>HexoChemStudio1.2</h1><p>Build a reaction, then explore what the model predicts.</p></div>
+        <div><span className="studio-kicker">PURCAR HEXOCHEM · PHC / 003</span><h1>HexoChem v3</h1><p>Build a reaction, then explore what the model predicts.</p></div>
         <div className="studio-heading-mark" aria-hidden="true"><span>PHC</span><i>✳</i></div>
       </div>
       <div className="studio-toolbar flex flex-wrap items-center justify-between gap-3 p-3.5 mb-3 rounded-xl border border-white/10 bg-[#101215]">
