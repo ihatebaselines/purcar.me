@@ -44,6 +44,43 @@ const TYPICAL_VALENCE: Record<string, number> = {
   H: 1, C: 4, N: 3, O: 2, F: 1, Cl: 1, Br: 1, I: 1, S: 2, P: 3, B: 3, Si: 4,
 };
 
+const REACTION_PRESETS: Array<{ label: string; a: string; b: string; keepAll?: boolean }> = [
+  { label: "Aspirin", a: "O=C(O)c1ccccc1O", b: "CC(=O)Cl" },
+  { label: "Paracetamol", a: "Nc1ccc(O)cc1", b: "CC(=O)Cl" },
+  { label: "Amide Coupling", a: "O=C(Cl)c1ccccc1", b: "C1COCCN1" },
+  { label: "SN2 Alkylation", a: "BrCc1ccccc1", b: "CCNCC" },
+  { label: "Sulfonamide", a: "Cc1ccc(S(=O)(=O)Cl)cc1", b: "NCC" },
+  { label: "Esterification", a: "CC(=O)Cl", b: "CCO" },
+  { label: "Na + Cl₂", a: "[Na].[Na]", b: "ClCl", keepAll: true },
+  { label: "KMnO₄ Decomp", a: "[K+].[O-][Mn](=O)(=O)=O", b: "[K+].[O-][Mn](=O)(=O)=O", keepAll: true },
+];
+
+const REACTANT_A_PRESETS: Array<{ label: string; smiles: string }> = [
+  { label: "Acetyl chloride", smiles: "CC(=O)Cl" },
+  { label: "Salicylic acid", smiles: "O=C(O)c1ccccc1O" },
+  { label: "4-Aminophenol", smiles: "Nc1ccc(O)cc1" },
+  { label: "Benzoyl chloride", smiles: "O=C(Cl)c1ccccc1" },
+  { label: "Benzyl bromide", smiles: "BrCc1ccccc1" },
+  { label: "Tosyl chloride", smiles: "Cc1ccc(S(=O)(=O)Cl)cc1" },
+  { label: "Propene", smiles: "C=CC" },
+  { label: "Sodium (2 Na)", smiles: "[Na].[Na]" },
+  { label: "KMnO₄", smiles: "[K+].[O-][Mn](=O)(=O)=O" },
+  { label: "NaOH", smiles: "[Na+].[OH-]" },
+];
+
+const REACTANT_B_PRESETS: Array<{ label: string; smiles: string }> = [
+  { label: "Methylamine", smiles: "CN" },
+  { label: "Aniline", smiles: "Nc1ccccc1" },
+  { label: "Ethanol", smiles: "CCO" },
+  { label: "Morpholine", smiles: "C1COCCN1" },
+  { label: "Diethylamine", smiles: "CCNCC" },
+  { label: "Ethylamine", smiles: "NCC" },
+  { label: "Chlorine (Cl₂)", smiles: "ClCl" },
+  { label: "Bromine (Br₂)", smiles: "BrBr" },
+  { label: "HCl", smiles: "Cl" },
+  { label: "Acetyl chloride", smiles: "CC(=O)Cl" },
+];
+
 function parseAtomToken(tok: string) {
   tok = tok.trim();
   if (!tok) return { element: "C", charge: 0 };
@@ -395,6 +432,21 @@ export default function StudioPage() {
     }
   }
 
+  async function loadPreset(preset: { label: string; a: string; b: string; keepAll?: boolean }) {
+    try {
+      setStatus(`Loading preset: ${preset.label}…`);
+      setSmilesA(preset.a);
+      setSmilesB(preset.b);
+      setKeepAll(!!preset.keepAll);
+      const [gA, gB] = await Promise.all([parseSmiles(preset.a), parseSmiles(preset.b)]);
+      setGraphData("A", gA);
+      setGraphData("B", gB);
+      setStatus(`Loaded ${preset.label} · click Predict A + B → C.`);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : `Could not load ${preset.label}.`);
+    }
+  }
+
   async function loadRandom(kind: "organic" | "inorganic") {
     const ORGANIC_SAMPLES: Array<{ a: string; b: string; keepAll?: boolean }> = [
       { a: "CC(=O)Cl", b: "CN" },
@@ -620,6 +672,19 @@ export default function StudioPage() {
         </div>
       </div>
 
+      <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
+        <span className="text-[11px] uppercase tracking-wider text-zinc-400 mr-1 font-semibold">Presets:</span>
+        {REACTION_PRESETS.map((preset) => (
+          <button
+            key={preset.label}
+            onClick={() => loadPreset(preset)}
+            className="studio-button px-2.5 py-1 rounded text-xs bg-[#15181c] border border-white/15 hover:border-[#4a9390]"
+          >
+            {preset.label}
+          </button>
+        ))}
+      </div>
+
       <p className="studio-status text-xs text-zinc-400 mb-3" role="status">{status}</p>
 
       <div className="studio-workspace grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -642,6 +707,22 @@ export default function StudioPage() {
                 className="studio-smiles-input flex-1 px-2 py-1 rounded bg-[#101215] border border-white/15 text-xs"
               />
               <button onClick={() => loadSmiles(k, k === "A" ? smilesA : smilesB)} className="studio-button px-2.5 py-1 rounded text-xs bg-[#15181c] border border-white/15">Load</button>
+            </div>
+            <div className="px-2 py-1.5 border-b border-white/10 bg-[#0b0c0e] flex flex-wrap gap-1">
+              {(k === "A" ? REACTANT_A_PRESETS : REACTANT_B_PRESETS).map((item) => (
+                <button
+                  key={item.label}
+                  onClick={() => {
+                    if (k === "A") setSmilesA(item.smiles);
+                    else setSmilesB(item.smiles);
+                    loadSmiles(k, item.smiles);
+                  }}
+                  title={item.smiles}
+                  className="studio-button px-2 py-0.5 rounded text-[11px] bg-[#15181c] border border-white/10 hover:border-[#4a9390]"
+                >
+                  {item.label}
+                </button>
+              ))}
             </div>
             <div className="studio-canvas-wrap"><canvas ref={canvasRefs[k]} width={520} height={320} className="studio-canvas w-full h-[320px] bg-[#0b0c0e] block cursor-crosshair" {...bindCanvas(k)} /><span className="studio-canvas-hint">Drag atoms · Shift + drag to bond</span></div>
             <details className="studio-advanced">
