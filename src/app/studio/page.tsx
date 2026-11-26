@@ -307,8 +307,6 @@ export default function StudioPage() {
   async function predict() {
     setLoading(true);
     try {
-      const ort = await import("onnxruntime-web/wasm");
-      const session = await getModelSession();
       const gA = graphsRef.current.A, gB = graphsRef.current.B;
       const offsetB = gA.nodes.length;
       const combinedNodes = [
@@ -321,6 +319,34 @@ export default function StudioPage() {
       ];
       const nodeCount = combinedNodes.length;
       if (!nodeCount) throw new Error("Add at least one atom before predicting.");
+
+      // Try fast Hugging Face Space (HFS) inference first
+      try {
+        setStatus("Predicting via HexoChem (HFS)…");
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+        const hfsRes = await fetch("https://ihatebaselines-purcar-chat-api.hf.space/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nodes: combinedNodes, edges: combinedEdges, keep_all: keepAll }),
+          signal: controller.signal,
+        });
+        window.clearTimeout(timeoutId);
+        if (hfsRes.ok) {
+          const data = await hfsRes.json();
+          if (Array.isArray(data.nodes) && Array.isArray(data.edges)) {
+            setGraphData("C", { nodes: data.nodes, edges: data.edges });
+            setPredSmiles(`${data.nodes.length} atoms · ${data.edges.length} bonds`);
+            setStatus("Prediction complete · HexoChem (HFS) server.");
+            return;
+          }
+        }
+      } catch {
+        // Fallback to in-browser ONNX WASM if HFS is sleeping or unreachable
+      }
+
+      const ort = await import("onnxruntime-web/wasm");
+      const session = await getModelSession();
 
       const source: number[] = [];
       const destination: number[] = [];
