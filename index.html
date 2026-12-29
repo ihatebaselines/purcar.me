@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d15">
+  <title>Pălmuța · Hanul lui Purcar — PLM Studios</title>
+  <meta name="description" content="Înfruntă-i pe Robi și Purcar într-un joc românesc de cărți și reflexe. Vezi trailerul Pălmuța. Disponibil pentru descărcare exclusiv pe purcar.me pentru Windows PC la începutul lui ianuarie 2027.">
+  <meta property="og:title" content="Pălmuța · Hanul lui Purcar">
+  <meta property="og:description" content="Prinde perechea. Alege ceașca. La începutul lui ianuarie 2027 doar pe purcar.me pentru Windows PC.">
+  <meta property="og:image" content="assets/han/cover.jpg">
+  <link rel="icon" href="assets/han/brand.png" type="image/png">
+  <link rel="preload" as="image" href="assets/han/00076.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="acasa">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 2.8v18.4L21 12z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path d="M1 4.3 10.3 3v8.1H1zm11-1.6L23 1v10.1H12zm0 10.1h11V23l-11-1.6zM1 12.8h9.3v8.3L1 19.8z" fill="currentColor"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="M4 4l16 16M20 4 4 20"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M4 14v6h6M14 4h6v6M20 4l-6 6M4 20l6-6"/></symbol>
+    <symbol id="flower" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0l6 7-6 9-6-9zm0 40-6-7 6-9 6 9zM0 20l7-6 9 6-9 6zm40 0-7 6-9-6 9-6zM6 6l7 2 2 7-7-2zm28 28-7-2-2-7 7 2zM6 34l2-7 7-2-2 7zM34 6l-2 7-7 2 2-7zM16 20l4-4 4 4-4 4z"/></symbol>
+  </svg>
+  <a class="skip" href="#jocul">Sari la joc</a>
+  <header class="topbar">
+    <a class="brand" href="#acasa" aria-label="PLM Studios, înapoi sus"><img src="assets/han/studio.webp" alt="PLM Studios"></a>
+    <nav id="nav" aria-label="Navigație principală">
+      <a href="#jocul" aria-current="location">Jocul</a>
+      <a href="#trailere">Trailere</a>
+      <a href="#cum-se-joaca">Cum se joacă</a>
+      <a href="#efecte">Efecte</a>
+      <a href="#footage">Secretele hanului</a>
+      <a href="#cerinte">Cerințe PC</a>
+    </nav>
+    <a class="platform" href="#cerinte"><svg><use href="#windows"/></svg> Ianuarie 2027 <svg><use href="#down"/></svg></a>
+    <button id="menuToggle" aria-label="Deschide meniul" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <main>
+    <section class="hero" id="jocul" aria-labelledby="titlu">
+      <video id="loop" class="backdrop" poster="assets/han/00076.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+        <source src="assets/han/han-fhd.mp4" type="video/mp4">
+      </video>
+      <div class="hero-inner wrap">
+        <div class="hero-lockup">
+          <h1 id="titlu"><img class="game-logo" src="assets/han/palmuta.webp" alt="Pălmuța" fetchpriority="high"><span class="subtitle">Hanul lui Purcar</span></h1>
+          <p>Un joc românesc de cărți, cești și reflexe.</p>
+          <a class="primary" data-trailer="cinema" href="assets/han/martorul-urme.mp4"><svg><use href="#play"/></svg> Vezi trailerul <span>2:25</span></a>
+          <p class="availability">Exclusiv pe <strong>purcar.me</strong> · Windows PC<br>Disponibil la începutul lui ianuarie 2027</p>
+        </div>
+      </div>
+      <div class="hero-base wrap">
+        <a class="scroll" href="#trailere"><svg><use href="#down"/></svg> Toate trailerele</a>
+        <div class="reel" aria-label="Secvențe din joc" role="group">
+          <button class="round" id="playback" aria-label="Pornește fundalul video"><svg><use href="#play"/></svg></button>
+          <div class="timeline">
+            <div class="reel-info"><span id="chapter">La bar cu Purcar</span><span id="counter">01 / 06</span></div>
+            <div id="segments"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="movies section" id="trailere">
+      <div class="wrap">
+        <p class="kicker"><svg><use href="#flower"/></svg> Trailere</p>
+        <h2>Drumul spre <em>han.</em></h2>
+        <div class="trailer-list">
+          <a data-trailer="cinema" href="assets/han/martorul-urme.mp4">
+            <div class="still"><img src="assets/han/varf-iarna.webp" loading="lazy" alt="Doi alpiniști în viscol pe o creastă din Carpați"><span><svg><use href="#play"/></svg></span><b>2:25</b></div>
+            <p class="kicker">Trailer de poveste</p><h3>Martorul</h3>
+            <p>Un martor fuge prin viscol. Când ridici capul din zăpadă, Robi îți aruncă mingea. Cum ai ajuns înapoi în Gilău?</p>
+          </a>
+          <a data-trailer="arc" href="assets/han/gameplay-iarna.mp4">
+            <div class="still"><img src="assets/han/carti-iarna.webp" loading="lazy" alt="Cartea Someșului în mijlocul unui evantai de tarot"><span><svg><use href="#play"/></svg></span><b>0:56</b></div>
+            <p class="kicker">Trailer de gameplay</p><h3>O mână de tarot</h3>
+            <p>Spargi o ceașcă, schimbi soarta unei runde și o iei la fugă peste Someș. Mai apuci să dai palma?</p>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="rules paper section" id="cum-se-joaca">
+      <div class="wrap rule-grid">
+        <div>
+          <p class="kicker"><svg><use href="#flower"/></svg> Cum se joacă</p>
+          <h2>Cine dă <em>prima palmă?</em></h2>
+          <p class="lead">Robi tocmai a întors un șapte. Al tău e tot șapte. Cât de repede poți să pui mâna pe masă?</p>
+          <ol class="rules-list">
+            <li><div><h3>Întoarce o carte</h3><p>Apasă <kbd>F</kbd> sau fă clic pe pachet. Urmărește ce pune adversarul peste cartea ta.</p></div></li>
+            <li><div><h3>Prinde perechea</h3><p>Două cărți de aceeași valoare? Apasă <kbd>Space</kbd>. Merge și cu o carte între ele, ca la 7–A–7.</p></div></li>
+            <li><div><h3>Alege ceașca</h3><p>Cine câștigă palma alege primul. Urmărește ceștile când se amestecă și alege cu <kbd>1–6</kbd> sau cu un clic.</p></div></li>
+          </ol>
+          <p class="practice"><kbd>F7</kbd> În han poți alege un adversar pentru antrenament.</p>
+        </div>
+        <div class="deck" aria-hidden="true"><div class="stamp"></div><img loading="lazy" src="assets/han/verso.webp" alt=""><img loading="lazy" src="assets/han/pica-A.webp" alt=""><img loading="lazy" src="assets/han/cupa-K.webp" alt=""></div>
+      </div>
+    </section>
+    <section class="effects section" id="efecte">
+      <div class="wrap">
+        <p class="kicker"><svg><use href="#flower"/></svg> Băuturi și efecte</p>
+        <h2>Vezi <em>dublu?</em></h2>
+        <div class="fx-layout">
+          <div class="fx-text">
+            <p class="lead">Băuturile își combină efectele. Când vezi patru cești și pe masă sunt doar două, poate e timpul pentru apă.</p>
+            <div id="fx-options" role="group" aria-label="Alege efectul pentru a vedea o captură din joc">
+              <button data-shot="00631" aria-pressed="true" data-alt="Unde colorate în jurul lui Purcar în timp ce ciocnește ceștile"><span>Bora</span>Aurora lui Bora</button>
+              <button data-shot="00512" aria-pressed="false" data-alt="Duelul cu Purcar printr-un ecou roșiatic, cu imagini suprapuse"><span>Vișinată</span>Vedere dublă</button>
+              <button data-shot="01190" aria-pressed="false" data-alt="Sclipiri verzi care împart masa lui Purcar în reflexii"><span>Absint</span>Oglinzi de absint</button>
+              <button data-shot="01244" aria-pressed="false" data-alt="Ultima palmă văzută printr-o rețea de crăpături de gheață"><span>Gin</span>Gheață spartă</button>
+            </div>
+          </div>
+          <figure class="frame"><img id="fx-image" loading="lazy" width="1440" height="810" src="assets/han/00631.webp" alt="Unde colorate în jurul lui Purcar în timp ce ciocnește ceștile"><figcaption>Captură din joc <span>Combinație de efecte</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="gallery paper section" id="footage">
+      <div class="wrap">
+        <p class="kicker"><svg><use href="#flower"/></svg> Secretele hanului</p>
+        <h2>Ai văzut <em>asta?</em></h2>
+        <div class="secrets">
+          <a href="assets/han/Televizor.jpg"><div class="photo"><img src="assets/han/Televizor.jpg" loading="lazy" alt="Purcar la tejghea, lângă un televizor vechi"><svg><use href="#expand"/></svg></div><small>01 &nbsp; / &nbsp; La bar</small><h3>Caseta lui Purcar</h3><p>Televizorul ăla vechi încă merge. Oare ce film a pus Purcar?</p></a>
+          <a href="assets/han/mita-la-foc.webp"><div class="photo"><img src="assets/han/mita-la-foc.webp" loading="lazy" alt="Mâna jucătorului o mângâie pe Mița lângă șemineu"><svg><use href="#expand"/></svg></div><small>02 &nbsp; / &nbsp; La șemineu</small><h3>Mița ține cu tine</h3><p>Mângâi pisica la șemineu. Mai târziu, la masă, adversarului s-ar putea să-i lipsească o carte.</p></a>
+          <a href="assets/han/Camera9.jpg"><div class="photo"><img src="assets/han/Camera9.jpg" loading="lazy" alt="O încăpere ascunsă cu două lumânări și un registru marcat IX"><svg><use href="#expand"/></svg></div><small>03 &nbsp; / &nbsp; La etaj</small><h3>Camera 9</h3><p>Ieri se termina holul la opt. În seara asta mai e o ușă.</p></a>
+        </div>
+      </div>
+    </section>
+    <section class="requirements section" id="cerinte">
+      <div class="wrap">
+        <p class="kicker"><svg><use href="#windows"/></svg> Cerințe PC</p>
+        <h2>La începutul lui <em>ianuarie 2027.</em></h2>
+        <p class="lead">Descarci Pălmuța exclusiv de pe <strong>purcar.me</strong>, doar pentru PC cu Windows. Cerințele de mai jos sunt estimative.</p>
+        <dl>
+          <div><dt>Sistem</dt><dd>Windows 10 / 11 <small>64 de biți</small></dd></div>
+          <div><dt>Procesor</dt><dd>4 nuclee <small>2,5 GHz sau similar</small></dd></div>
+          <div><dt>Memorie</dt><dd>8 GB RAM <small>16 GB recomandați</small></dd></div>
+          <div><dt>Grafică</dt><dd>OpenGL 3.3 <small>2 GB VRAM · 4 GB recomandați</small></dd></div>
+          <div><dt>Spațiu liber</dt><dd>4 GB <small>SSD recomandat</small></dd></div>
+        </dl>
+        <a class="primary" data-trailer="arc" href="assets/han/gameplay-iarna.mp4"><svg><use href="#play"/></svg> Vezi gameplay <span>0:56</span></a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#acasa"><img src="assets/han/studio.webp" alt="PLM Studios"></a><span>© 2026 PLM Studios</span><a href="#acasa">Înapoi sus <svg><use href="#down"/></svg></a></div></footer>
+  <dialog id="viewer" aria-labelledby="media-name">
+    <div class="bar"><span id="media-name"></span><button aria-label="Închide" id="dismiss" class="round"><svg><use href="#close"/></svg></button></div>
+    <video id="trailer" hidden playsinline controls preload="none" poster="assets/han/cover.webp" aria-label="Trailer Pălmuța, Hanul lui Purcar"></video>
+    <img id="full-shot" alt="" hidden>
+    <div class="bar" id="browse" hidden><button class="round" aria-label="Imaginea anterioară"><svg><use href="#down"/></svg></button><span id="caption"></span><button class="round" aria-label="Imaginea următoare"><svg><use href="#down"/></svg></button></div>
+  </dialog>
+</body>
+</html>
