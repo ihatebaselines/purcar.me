@@ -1,11 +1,11 @@
-﻿# Pălmuța · Hanul lui Purcar (purcar.me)
+# Pălmuța · Hanul lui Purcar
 
-Static showcase site for **Pălmuța · Hanul lui Purcar** by **PLM Studios**.
+Site-ul PLM Studios și distribuția PLM Launcher pentru Windows 64-bit.
 
-## Cloudflare Pages / Static Deploy
-- Framework preset: **None**
-- Build command: *(empty)*
-- Output directory: \.\ (repo root)
+## Publicare
 
-All video assets are H.264 \+faststart\ and under 25 MB so they serve cleanly as static assets on Cloudflare Pages and GitHub Pages without Git LFS.
+Rulează `npm run build` cu Node 18 sau o versiune mai nouă. Cloudflare servește directorul `dist`. Încarcă împreună executabilul și catalogul semnat. Compilarea verifică dimensiunea și amprenta fișierului.
 
+## Actualizări
+
+Aplicația citește `/launcher/catalog.json` la pornire și la fiecare cinci minute. Un joc cu `available` dezactivat apare în launcher cu mesajul „În curând”. Pachetele de joc se distribuie separat la lansare și nu fac parte din site.

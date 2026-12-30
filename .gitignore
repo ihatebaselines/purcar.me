@@ -1,3 +1,14 @@
-﻿.DS_Store
+.DS_Store
 Thumbs.db
-
+dist/
+node_modules/
+*.zip
+*.pck
+*.dpapi
+*.tmp
+launcher/*
+!launcher/catalog.json
+!launcher/PLM-Launcher.exe
+!launcher/media/
+launcher/media/*
+!launcher/media/*.jpg

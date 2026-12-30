@@ -35,7 +35,7 @@
       <a href="#footage">Secretele hanului</a>
       <a href="#cerinte">Cerințe PC</a>
     </nav>
-    <a class="platform" href="#cerinte"><svg><use href="#windows"/></svg> Ianuarie 2027 <svg><use href="#down"/></svg></a>
+    <a class="platform" href="launcher/PLM-Launcher.exe" download aria-label="Descarcă PLM Launcher pentru Windows"><svg><use href="#windows"/></svg> PLM Launcher <svg><use href="#down"/></svg></a>
     <button id="menuToggle" aria-label="Deschide meniul" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </header>
   <main>
@@ -47,8 +47,11 @@
         <div class="hero-lockup">
           <h1 id="titlu"><img class="game-logo" src="assets/han/palmuta.webp" alt="Pălmuța" fetchpriority="high"><span class="subtitle">Hanul lui Purcar</span></h1>
           <p>Un joc românesc de cărți, cești și reflexe.</p>
-          <a class="primary" data-trailer="cinema" href="assets/han/martorul-urme.mp4"><svg><use href="#play"/></svg> Vezi trailerul <span>2:25</span></a>
-          <p class="availability">Exclusiv pe <strong>purcar.me</strong> · Windows PC<br>Disponibil la începutul lui ianuarie 2027</p>
+          <div class="hero-actions">
+            <a class="primary" href="launcher/PLM-Launcher.exe" download><svg><use href="#down"/></svg> Descarcă PLM Launcher</a>
+            <a class="watch-trailer" data-trailer="cinema" href="assets/han/martorul-urme.mp4" aria-label="Vezi trailerul, 2 minute și 25 de secunde"><svg><use href="#play"/></svg><span>Vezi trailerul</span></a>
+          </div>
+          <p class="availability">Pălmuța apare la începutul lui ianuarie 2027<br>Exclusiv pe <strong>purcar.me</strong> · <a href="#launcher">Cum instalez jocul?</a></p>
         </div>
       </div>
       <div class="hero-base wrap">
@@ -125,11 +128,23 @@
         </div>
       </div>
     </section>
+    <section class="launcher section" id="launcher" aria-labelledby="launcher-title">
+      <div class="wrap launcher-inner">
+        <div>
+          <p class="kicker"><svg><use href="#windows"/></svg> Windows 10 / 11 · 64 de biți</p>
+          <h2 id="launcher-title">PLM <em>Launcher</em></h2>
+          <p class="lead">Descarcă PLM Launcher acum. La lansarea jocului, butonul <strong>În curând</strong> devine automat <strong>Instalează</strong>. După instalare, Pălmuța te așteaptă în bibliotecă.</p>
+          <p class="launcher-note">Citești anunțurile studioului și alegi când instalezi actualizările. După instalare poți juca și offline.</p>
+          <a class="primary" href="launcher/PLM-Launcher.exe" download><svg><use href="#down"/></svg> Descarcă launcherul <span>.exe</span></a>
+        </div>
+        <img src="assets/han/plm-launcher.webp" width="1152" height="744" alt="PLM Launcher cu Pălmuța, data lansării și noutățile din han" loading="lazy">
+      </div>
+    </section>
     <section class="requirements section" id="cerinte">
       <div class="wrap">
         <p class="kicker"><svg><use href="#windows"/></svg> Cerințe PC</p>
         <h2>La începutul lui <em>ianuarie 2027.</em></h2>
-        <p class="lead">Descarci Pălmuța exclusiv de pe <strong>purcar.me</strong>, doar pentru PC cu Windows. Cerințele de mai jos sunt estimative.</p>
+        <p class="lead">Instalezi Pălmuța prin <a href="#launcher"><strong>PLM Launcher</strong></a>, doar pe PC cu Windows. Cerințele de mai jos sunt estimative.</p>
         <dl>
           <div><dt>Sistem</dt><dd>Windows 10 / 11 <small>64 de biți</small></dd></div>
           <div><dt>Procesor</dt><dd>4 nuclee <small>2,5 GHz sau similar</small></dd></div>

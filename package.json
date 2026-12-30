@@ -3,6 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "rm -rf dist && mkdir -p dist && cp index.html styles.css app.js dist/ && cp -r assets dist/"
+    "build": "node build.mjs"
   }
 }

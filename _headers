@@ -1,0 +1,12 @@
+/launcher/catalog.json
+  Cache-Control: no-store, max-age=0
+  Content-Type: application/json; charset=utf-8
+
+/launcher/PLM-Launcher.exe
+  Cache-Control: no-cache, must-revalidate
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment; filename="PLM-Launcher.exe"
+  X-Content-Type-Options: nosniff
+
+/launcher/media/*
+  Cache-Control: public, max-age=31536000, immutable
