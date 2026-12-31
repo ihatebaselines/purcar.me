@@ -135,7 +135,7 @@
     if (e.ctrlKey || e.metaKey || e.shiftKey || !viewer.showModal) return;
     e.preventDefault();
     const [title, poster] = {
-      cinema: ['Martorul · Trailer de poveste', 'varf-iarna'],
+      cinema: ['Cursa 09 · Treziri · Trailer de poveste', 'treziri'],
       arc: ['O mână de tarot · Gameplay', 'carti-iarna']
     }[link.dataset.trailer];
     byId('media-name').textContent = title;

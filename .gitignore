@@ -6,9 +6,5 @@ node_modules/
 *.pck
 *.dpapi
 *.tmp
-launcher/*
-!launcher/catalog.json
-!launcher/PLM-Launcher.exe
-!launcher/media/
-launcher/media/*
-!launcher/media/*.jpg
+*.exe
+*.msi

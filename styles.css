@@ -510,19 +510,10 @@ figcaption span{color:var(--gold)}
 .secrets p{margin-top:10px}
 
 /* ================= CERINTE PC ================= */
-.launcher{border-block:1px solid var(--gold-soft);background:radial-gradient(ellipse at 75% 55%,#371b20,transparent 58%),var(--ink-2)}
-.launcher-inner{display:grid;grid-template-columns:1fr 1.35fr;gap:6%;align-items:center}
-.launcher h2{font-size:clamp(39px,4.7vw,74px)}
-.launcher .lead{color:var(--paper)}
-.launcher-note{margin-top:16px;color:var(--muted);max-width:49ch}
-.launcher .primary{margin:34px 0 0 5px}
-.launcher img{width:100%;height:auto;border:1px solid var(--gold-line);box-shadow:0 24px 64px #0009}
 @media(max-width:1020px){
   .watch-trailer span{display:none}
   .watch-trailer svg{width:49px;height:49px;padding:14px}
   .hero-actions{gap:18px}
-  .launcher-inner{grid-template-columns:1fr;gap:42px}
-  .launcher img{max-width:720px}
 }
 .requirements{
   text-align:center;
@@ -638,7 +629,7 @@ dialog video,dialog img{
   .subtitle{font-size:13px;letter-spacing:.2em}
   .hero-lockup .availability{font-size:13.5px;margin-top:22px}
   .hero-actions{margin-top:24px}
-  .hero-actions .primary,.launcher .primary{padding:0 14px;letter-spacing:.07em;gap:9px;font-size:clamp(.65rem,3.1vw,.78rem)}
+  .hero-actions .primary{padding:0 14px;letter-spacing:.07em;gap:9px;font-size:clamp(.65rem,3.1vw,.78rem)}
   .watch-trailer{height:52px}
   .primary{min-height:52px;padding:0 22px;font-size:.76rem}
   .hero-base{justify-content:center;bottom:18px;border-top:none;padding-top:0}
